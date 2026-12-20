@@ -45,10 +45,6 @@ Download or clone this repository and open `index.html` in a modern web browser.
 - Keeping the slider value and displayed length in sync across page reloads
 - Usage of cryptographically stronger `crypto.getRandomValues()` API
 
-## Security Note
-
-This project is built for learning purposes. Because it relies on JavaScript's standard `Math.random()` function, it is not a replacement for a real password manager for sensitive or high-security accounts.
-
 ## Planned Improvements
 
 - Addition of Turkish Language Support
