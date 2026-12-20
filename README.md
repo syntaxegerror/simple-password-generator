@@ -43,6 +43,7 @@ Download or clone this repository and open `index.html` in a modern web browser.
 - `for` loops, `Math.random()`, and `Math.floor()` for random index selection
 - `navigator.clipboard.writeText()` and `setTimeout()` for user feedback
 - Keeping the slider value and displayed length in sync across page reloads
+- Usage of cryptographically stronger `crypto.getRandomValues()` API
 
 ## Security Note
 
@@ -51,7 +52,6 @@ This project is built for learning purposes. Because it relies on JavaScript's s
 ## Planned Improvements
 
 - Addition of Turkish Language Support
-- Switch from `Math.random()` to the cryptographically stronger `crypto.getRandomValues()` API
 - Turn the console `"Weak"` warning into a visual password strength indicator in the UI
 - Ensure at least one character from each selected group is included in every generated password
 - Polish the visual design and mobile responsiveness in `style.css`
