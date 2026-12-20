@@ -1,67 +1,82 @@
-const slider = document.getElementById("length")
-const lengthValue = document.getElementById("length-value")
-const pwdbox = document.getElementById("pwdbox")
-const generate = document.getElementById("generate")
-const pwdcopy = document.getElementById("pwdcopy")
-const uppercase = document.getElementById("uppercase")
-const lowercase = document.getElementById("lowercase")
-const numbers = document.getElementById("numbers")
-const symbols = document.getElementById("symbols")
-const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-const lowerChars = "abcdefghijklmnopqrstuvwxyz"
-const numberChars = "0123456789"
-const symbolChars = "!@#$%^&*()_+"
+const slider = document.getElementById("length");
+const lengthValue = document.getElementById("length-value");
+const pwdbox = document.getElementById("pwdbox");
+const generate = document.getElementById("generate");
+const pwdcopy = document.getElementById("pwdcopy");
+const uppercase = document.getElementById("uppercase");
+const lowercase = document.getElementById("lowercase");
+const numbers = document.getElementById("numbers");
+const symbols = document.getElementById("symbols");
+const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const lowerChars = "abcdefghijklmnopqrstuvwxyz";
+const numberChars = "0123456789";
+const symbolChars = "!@#$%^&*()_+";
 
-	lengthValue.textContent = slider.value
-slider.addEventListener("input", function(){
-	lengthValue.textContent = slider.value
+function getSecureRandomIndex(max) {
+  const randomBuffer = new Uint32Array(1);
+  const maxUint32 = 4294967296;
+  const limit = maxUint32 - (maxUint32 % max);
 
-if(slider.value < 8){
-	console.log("Weak")
+  let randomNumber;
+  do {
+    crypto.getRandomValues(randomBuffer);
+    randomNumber = randomBuffer[0];
+  } while (randomNumber >= limit);
+
+  return randomNumber % max;
 }
 
-})
+lengthValue.textContent = slider.value;
 
-generate.addEventListener("click", function(){
-let pool = ""
+slider.addEventListener("input", function () {
+  lengthValue.textContent = slider.value;
 
+  if (slider.value < 8) {
+    console.log("Weak");
+  }
+});
 
-if (uppercase.checked) {
-  pool += upperChars
-}
+generate.addEventListener("click", function () {
+  let pool = "";
 
-if (lowercase.checked) {
-  pool += lowerChars
-}
+  if (uppercase.checked) {
+    pool += upperChars;
+  }
 
-if (numbers.checked) {
-  pool += numberChars
-}
+  if (lowercase.checked) {
+    pool += lowerChars;
+  }
 
-if (symbols.checked) {
-  pool += symbolChars
-}
+  if (numbers.checked) {
+    pool += numberChars;
+  }
 
-let password = ""
+  if (symbols.checked) {
+    pool += symbolChars;
+  }
 
-for (let i = 0; i < slider.value; i++) {
-const randomIndex = Math.floor(Math.random() * pool.length)
-password += pool[randomIndex]
+  if (pool === "") {
+    alert("Please select at least one character type!");
+    return;
+  }
 
-pwdbox.value = password
+  let password = "";
 
-}
+  for (let i = 0; i < slider.value; i++) {
+    const randomIndex = getSecureRandomIndex(pool.length);
+    password += pool[randomIndex];
+  }
 
-})
+  pwdbox.value = password;
+});
 
+pwdcopy.addEventListener("click", function () {
+  if (pwdbox.value === "") return;
 
-pwdcopy.addEventListener("click", function() {
-  if (pwdbox.value === "") return
+  navigator.clipboard.writeText(pwdbox.value);
+  pwdcopy.textContent = "Copied!";
 
-  navigator.clipboard.writeText(pwdbox.value)
-  pwdcopy.textContent = "Copied!"
-
-  setTimeout(function() {
-    pwdcopy.textContent = "Copy"
-  }, 1500)
-})
+  setTimeout(function () {
+    pwdcopy.textContent = "Copy";
+  }, 1500);
+});
