@@ -1,0 +1,19 @@
+body{
+  background-color: #e3e3c9;
+  font-family: sans-serif;
+  text-align: center;
+  font-size: 20px;
+
+}
+
+.buttons{
+  margin: 10px;
+}
+
+input, button{
+  font-size: inherit;
+}
+
+.checkboxes{
+  margin-top: 10px;
+}
